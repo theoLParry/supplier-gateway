@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Head, Link } from "@inertiajs/vue3";
-import Heading from "@/components/Heading.vue";
-import { Button } from "@/components/ui/button";
-import { index, show } from "@/routes/review";
+import { Head, Link } from '@inertiajs/vue3';
+import Heading from '@/components/Heading.vue';
+import { Button } from '@/components/ui/button';
+import { index, show } from '@/routes/review';
 
 type QueueRow = {
     id: number;
@@ -17,14 +17,14 @@ defineProps<{
 
 defineOptions({
     layout: {
-        breadcrumbs: [{ title: "Review queue", href: index() }],
+        breadcrumbs: [{ title: 'Review queue', href: index() }],
     },
 });
 
 const formatDate = (date: string): string =>
-    new Date(date).toLocaleString("en-GB", {
-        dateStyle: "medium",
-        timeStyle: "short",
+    new Date(date).toLocaleString('en-GB', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
     });
 </script>
 

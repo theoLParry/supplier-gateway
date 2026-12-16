@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { Form, Head } from "@inertiajs/vue3";
-import { ref } from "vue";
-import ApplicationController from "@/actions/App/Http/Controllers/ApplicationController";
-import Heading from "@/components/Heading.vue";
-import InputError from "@/components/InputError.vue";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Form, Head } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import ApplicationController from '@/actions/App/Http/Controllers/ApplicationController';
+import Heading from '@/components/Heading.vue';
+import InputError from '@/components/InputError.vue';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
-import { create, index } from "@/routes/applications";
+} from '@/components/ui/select';
+import { create, index } from '@/routes/applications';
 
 type Category = { id: number; name: string };
 
@@ -26,16 +26,16 @@ defineProps<{
 defineOptions({
     layout: {
         breadcrumbs: [
-            { title: "My applications", href: index() },
-            { title: "Apply to a category", href: create() },
+            { title: 'My applications', href: index() },
+            { title: 'Apply to a category', href: create() },
         ],
     },
 });
 
 const STATEMENT_LIMIT = 1000;
 
-const companyRegNumber = ref("");
-const statement = ref("");
+const companyRegNumber = ref('');
+const statement = ref('');
 </script>
 
 <template>

@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Applications\DecideApplication;
 use App\Enums\ApplicationStatus;
+use App\Http\Requests\DecideApplicationRequest;
 use App\Models\Application;
 use App\Models\AuditEvent;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -65,5 +68,19 @@ class ReviewController extends Controller
                 'at' => $event->created_at->toIso8601String(),
             ]),
         ]);
+    }
+
+    public function decide(DecideApplicationRequest $request, Application $application, DecideApplication $decideApplication): RedirectResponse
+    {
+        $decision = $request->decision();
+
+        $decideApplication->handle($request->user(), $application, $decision, $request->reason());
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => $decision === ApplicationStatus::Approved ? __('Application approved.') : __('Application rejected.'),
+        ]);
+
+        return to_route('review.index');
     }
 }

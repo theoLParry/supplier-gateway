@@ -10,7 +10,7 @@ export type User = {
     [key: string]: unknown;
 };
 
-export type OrganisationType = "operator" | "supplier" | "buyer";
+export type OrganisationType = 'operator' | 'supplier' | 'buyer';
 
 export type Auth = {
     user: User;

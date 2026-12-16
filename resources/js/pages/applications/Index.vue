@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { Head, Link } from "@inertiajs/vue3";
-import Heading from "@/components/Heading.vue";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { create, index } from "@/routes/applications";
+import { Head, Link } from '@inertiajs/vue3';
+import Heading from '@/components/Heading.vue';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { create, index } from '@/routes/applications';
 
 type ApplicationRow = {
     id: number;
     category: string;
-    status: "pending" | "approved" | "rejected";
+    status: 'pending' | 'approved' | 'rejected';
     rejection_reason: string | null;
     submitted_at: string;
     decided_at: string | null;
@@ -20,18 +20,18 @@ defineProps<{
 
 defineOptions({
     layout: {
-        breadcrumbs: [{ title: "My applications", href: index() }],
+        breadcrumbs: [{ title: 'My applications', href: index() }],
     },
 });
 
 const statusVariant = {
-    pending: "secondary",
-    approved: "default",
-    rejected: "destructive",
+    pending: 'secondary',
+    approved: 'default',
+    rejected: 'destructive',
 } as const;
 
 const formatDate = (date: string | null): string =>
-    date ? new Date(date).toLocaleDateString("en-GB") : "—";
+    date ? new Date(date).toLocaleDateString('en-GB') : '—';
 </script>
 
 <template>
@@ -90,7 +90,7 @@ const formatDate = (date: string | null): string =>
                             {{ formatDate(application.decided_at) }}
                         </td>
                         <td class="px-4 py-2 text-muted-foreground">
-                            {{ application.rejection_reason ?? "—" }}
+                            {{ application.rejection_reason ?? '—' }}
                         </td>
                     </tr>
                 </tbody>

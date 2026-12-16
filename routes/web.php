@@ -19,6 +19,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware('can:operator')->group(function () {
         Route::get('review', [ReviewController::class, 'index'])->name('review.index');
         Route::get('review/{application}', [ReviewController::class, 'show'])->name('review.show');
+        Route::post('review/{application}/decision', [ReviewController::class, 'decide'])->name('review.decide');
     });
 
     Route::middleware('can:buyer')->group(function () {
