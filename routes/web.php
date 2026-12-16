@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login')->name('home');
@@ -16,7 +17,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::middleware('can:operator')->group(function () {
-        Route::inertia('review', 'Dashboard')->name('review.index');
+        Route::get('review', [ReviewController::class, 'index'])->name('review.index');
+        Route::get('review/{application}', [ReviewController::class, 'show'])->name('review.show');
     });
 
     Route::middleware('can:buyer')->group(function () {
