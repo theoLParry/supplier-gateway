@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -10,6 +11,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware('can:supplier')->group(function () {
         Route::inertia('applications', 'Dashboard')->name('applications.index');
+        Route::get('applications/create', [ApplicationController::class, 'create'])->name('applications.create');
+        Route::post('applications', [ApplicationController::class, 'store'])->name('applications.store');
     });
 
     Route::middleware('can:operator')->group(function () {

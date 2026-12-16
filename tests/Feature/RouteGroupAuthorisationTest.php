@@ -22,8 +22,10 @@ class RouteGroupAuthorisationTest extends TestCase
             'supplier cannot see the review queue' => ['supplier', 'review.index'],
             'supplier cannot see the directory' => ['supplier', 'directory.index'],
             'operator cannot see supplier applications' => ['operator', 'applications.index'],
+            'operator cannot open the apply form' => ['operator', 'applications.create'],
             'operator cannot see the directory' => ['operator', 'directory.index'],
             'buyer cannot see supplier applications' => ['buyer', 'applications.index'],
+            'buyer cannot open the apply form' => ['buyer', 'applications.create'],
             'buyer cannot see the review queue' => ['buyer', 'review.index'],
         ];
     }
