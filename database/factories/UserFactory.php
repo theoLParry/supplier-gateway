@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Organisation;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -25,6 +26,7 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'organisation_id' => Organisation::factory(),
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
@@ -34,6 +36,21 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
         ];
+    }
+
+    public function operator(): static
+    {
+        return $this->state(['organisation_id' => Organisation::factory()->operator()]);
+    }
+
+    public function supplier(): static
+    {
+        return $this->state(['organisation_id' => Organisation::factory()->supplier()]);
+    }
+
+    public function buyer(): static
+    {
+        return $this->state(['organisation_id' => Organisation::factory()->buyer()]);
     }
 
     /**
