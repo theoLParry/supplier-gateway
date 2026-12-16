@@ -10,7 +10,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::middleware('can:supplier')->group(function () {
-        Route::inertia('applications', 'Dashboard')->name('applications.index');
+        Route::get('applications', [ApplicationController::class, 'index'])->name('applications.index');
         Route::get('applications/create', [ApplicationController::class, 'create'])->name('applications.create');
         Route::post('applications', [ApplicationController::class, 'store'])->name('applications.store');
     });
