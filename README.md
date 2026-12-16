@@ -57,11 +57,11 @@ All pages are Vue via Inertia.
 
 - **An application can only be decided once.** `DecideApplication` doesn't read the status in PHP and then save. It runs one conditional update, `UPDATE applications SET … WHERE id = ? AND status = 'pending'`, and checks the number of affected rows. If two operators decide at the same moment, the database lets only one update match. The other affects 0 rows and is refused with "This application has already been decided". The audit row is written in the same transaction, only after a successful update, so a refused decision leaves no trace.
   - `DecideApplicationTest::test_only_the_first_of_two_simultaneous_decisions_counts` copies this with two model instances loaded while the application was pending.
-  - I didn't use `lockForUpdate()` here. SQLite ignores it, and the conditional update is enough on its own.
+  - There's no `lockForUpdate()` here: the conditional update is atomic on every database, so a lock would add nothing.
 - **At most one pending or approved application per organisation and category.**
   - A plain unique index can't express this, because re-applying after a rejection must be allowed.
   - A partial unique index can, but MySQL doesn't support those.
-  - So the rule is enforced in `SubmitApplication`. It locks the supplier's organisation row (`lockForUpdate()`), checks for an active application, then inserts, all in one transaction. Two submissions from the same organisation at the same moment therefore run one after the other. Different organisations never wait for each other.
+  - So the rule is enforced in `SubmitApplication`. It locks the supplier's organisation row (`lockForUpdate()`), checks for an active application, then inserts, all in one transaction. There's no application row to put a condition on (it's an insert), so the parent organisation row is locked instead. On MySQL/Postgres, two submissions from the same organisation at the same moment therefore run one after the other, and the second gets the friendly "already applied" error. On SQLite, which allows only one write transaction at a time, the second fails with a database-busy error (a 500) rather than creating a duplicate. Different organisations never wait for each other.
   - This lock isn't proven by a PHPUnit test: removing it doesn't fail anything. Proving it needs two real concurrent connections to MySQL or Postgres.
 - **Authorisation:**
   - One gate per organisation type (`supplier`, `operator`, `buyer`) is applied as `can:` middleware on three route groups.
