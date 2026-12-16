@@ -2,7 +2,18 @@
 
 ## How I used AI
 
-_To be written at the end._
+I used Claude Code throughout, under rules I wrote in `CLAUDE.md`: I make the decisions and it advises, with no code until I say go. We worked in small slices, building the brief's core rules first, each with tests. After each slice it summarised what changed, pointed me at the risky logic, and suggested checks for me to run myself before committing.
+
+- **Planning:** I read the brief and talked through my own design first: the tables, the categories table, action classes, gates per user type applied to route groups, and an atomic update for decisions. Claude then reviewed it and pointed out gaps.
+- **What I accepted:** PHP backed enums stored as strings rather than database enums, deciding on the application page rather than in a modal on the queue, and guarding the decision on `status = pending` rather than a separate decision-time column.
+- **What I changed or rejected:** see the decision log. I rejected the partial unique index and the "active" column because they don't suit MySQL. I kept the duplicate check only in the action, not in the form request as well, and dropped `submitted_by` because the audit trail already records it. Claude corrected my plan to use `lockForUpdate()` on decisions, since SQLite ignores it.
+- **Problems found along the way:**
+  - My two-tab manual check found the "already decided" error was hidden, which the tests missed.
+  - Claude caught its own mistakes too:
+    - The shell environment had made it the git author, and it fixed the commit to make me the author.
+    - Running Prettier without the repo's config restyled files, and it reformatted them back.
+    - An edit garbled this file, and it repaired it.
+- **Proving the tests:** for each slice, Claude deliberately broke the key line (the organisation scope, the 30-day rule, the `WHERE status = pending` guard, the expiry filter) to show a test failed, then restored it. I also broke individual examples myself from the checks Claude suggested. The apply lock is the one thing no test could prove.
 
 ## Decision log
 

@@ -97,7 +97,7 @@ All pages are Vue via Inertia.
 
 ## Time spent
 
-About **2 hours 50 minutes**, over two sittings: about 55 minutes reading the brief and planning, then about 1 hour 55 minutes building and checking the six slices.
+About **3 hours**, over two sittings: about 55 minutes reading the brief and planning, then about 2 hours building and checking the six slices and writing the README and AI notes.
 
 ## AI usage
 
