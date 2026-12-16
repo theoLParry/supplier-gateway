@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,7 +24,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::middleware('can:buyer')->group(function () {
-        Route::inertia('directory', 'Dashboard')->name('directory.index');
+        Route::get('directory', [DirectoryController::class, 'index'])->name('directory.index');
     });
 });
 
